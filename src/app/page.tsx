@@ -1,0 +1,25 @@
+import BuildSection from "@/components/BuildSection";
+import ContactSection from "@/components/Contact";
+// import CtaSection from "@/components/CtaSection";
+import Footer from "@/components/Footer";
+import HeroSection from "@/components/HeroSection";
+import HowWeWork from "@/components/HowWeWork";
+import Navbar from "@/components/Navbar";
+import SolutionsSection from "@/components/SolutionsSection";
+import WhyNitech from "@/components/WhyNitech";
+
+export default function Home() {
+  return (
+    <main>
+      <Navbar />
+      <HeroSection />
+      <BuildSection />
+      <SolutionsSection />
+      <WhyNitech />
+      <HowWeWork />
+      {/* <CtaSection /> */}
+      <ContactSection />
+      <Footer />
+    </main>
+  );
+}

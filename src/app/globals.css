@@ -1,0 +1,198 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #030713;
+  --foreground: #f4f7ff;
+  --muted: #a4aec4;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-border: rgba(255, 255, 255, 0.14);
+}
+
+@theme inline {
+  --font-sans: var(--font-offside), sans-serif;
+  --color-ink: #0B1B3A;
+  --color-muted: #475569;
+  --color-brand: #7348e8;
+  --color-secondary: #67dfd1;
+  --color-accent: #8c9bff;
+  --color-ice: #F1F6FF;
+}
+
+
+html {
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+}
+
+
+/* Static liquid glass background */
+
+.liquid-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 70% 5%,
+      rgba(105, 171, 255, .35),
+      transparent 45%
+    ),
+    linear-gradient(
+      145deg,
+      #f8fbff 0%,
+      #eaf3ff 45%,
+      #f5f9ff 100%
+    );
+}
+
+.liquid-glow {
+  position: absolute;
+  top: -180px;
+  right: -100px;
+  width: 850px;
+  height: 450px;
+  border-radius: 50%;
+  background: rgba(76, 151, 255, .17);
+  filter: blur(75px);
+}
+
+.liquid-waves {
+  position: absolute;
+  width: 100%;
+  height: 650px;
+  top: 0;
+  left: 0;
+}
+
+/* Premium glass surfaces */
+
+.glass {
+  background: rgba(255, 255, 255, .32);
+  border: 1px solid rgba(255, 255, 255, .65);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, .8),
+    0 8px 30px rgba(67, 117, 180, .08);
+}
+
+/* Optional subtle movement */
+
+@media (prefers-reduced-motion: no-preference) {
+  .liquid-glow {
+    animation: glowDrift 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes glowDrift {
+    from {
+      transform: translate3d(-20px, 0, 0);
+    }
+
+    to {
+      transform: translate3d(25px, 20px, 0);
+    }
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 650px) {
+  .liquid-waves {
+    width: 180%;
+    height: 480px;
+    left: -35%;
+  }
+}
+
+
+
+/* =========================
+   LIQUID GLASS
+========================= */
+
+.glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.105),
+    rgba(255, 255, 255, 0.025)
+  );
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #42e6bd;
+  box-shadow: 0 0 12px #42e6bd;
+}
+
+.eyebrow {
+  color: #67dfd1;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+
+.gradient-text {
+  background: linear-gradient(
+    100deg,
+    #54c3b6 40%,
+    #8c9bff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+
+
+@media (max-width: 650px) {
+  .navbar {
+    height: 62px;
+    padding: 0 14px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-cta {
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
