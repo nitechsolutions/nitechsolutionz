@@ -57,7 +57,7 @@ export default function HeroSection() {
             </a>
 
             <a
-              href="#services"
+              href="#expertise"
               className="inline-flex w-full items-center justify-center rounded-xl border border-brand/25 bg-white/80 px-6 py-3.5 text-sm font-semibold text-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ice sm:w-auto sm:px-7 sm:py-4 sm:text-base"
             >
               Explore Our Services
