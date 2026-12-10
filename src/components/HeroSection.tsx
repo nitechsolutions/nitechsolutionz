@@ -1,4 +1,11 @@
-import { ArrowUpRight, Code2, PenTool, TrendingUp } from "lucide-react";
+
+import {
+  ArrowUpRight,
+  Code2,
+  PenTool,
+  TrendingUp,
+} from "lucide-react";
+import Image from "next/image";
 
 const chips = [
   { label: "Design", Icon: PenTool, pos: "right-0 top-12" },
@@ -8,49 +15,93 @@ const chips = [
 
 export default function HeroSection() {
   return (
-    <section id="home" className="px-6 h-screen pt-30">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.3fr_1fr]">
-        <div>
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-brand/15 bg-white px-4 py-2 text-sm font-medium text-muted shadow-sm">
-            <span className="size-2 rounded-full bg-accent" />
-            Digital solutions for growing businesses
+    <section
+      id="home"
+      className="relative isolate flex min-h-[100svh] items-center px-5 pb-16 pt-28 sm:px-8 sm:pb-20 sm:pt-36 lg:px-10 lg:pt-30"
+    >
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+
+        {/* LEFT CONTENT */}
+        <div className="w-full min-w-0">
+
+          {/* Badge */}
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-brand/15 bg-white/80 px-3 py-2 text-[10px] font-medium text-muted shadow-sm backdrop-blur sm:px-4 sm:text-xs lg:text-sm">
+            <span className="size-2 shrink-0 rounded-full bg-accent" />
+            <span>Digital solutions for growing businesses</span>
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-ink sm:text-6xl">
-            We build <span className="gradient-text">digital experiences</span> that move you forward.
+          {/* Heading */}
+          <h1 className="mt-6 max-w-4xl break-words text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[1.08] tracking-tight text-ink sm:mt-7 sm:leading-[1.08] lg:text-5xl">
+            We build{" "}
+            <span className="gradient-text">
+              digital experiences
+            </span>{" "}
+            that move you forward.
           </h1>
 
-          <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
-            Your business deserves more than just a website. We create modern, responsive and
-            high-performance websites that help your business stand out online.
+          {/* Description */}
+          <p className="mt-6 max-w-2xl text-base leading-7 text-muted sm:mt-7 sm:text-lg sm:leading-8 lg:text-lg">
+            Your business deserves more than just a website.
+            We create modern, responsive and high-performance
+            websites that help your business stand out online.
           </p>
 
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a href="#contact" className="inline-flex items-center gap-2 rounded-xl bg-brand px-6 py-3.5 font-semibold text-white shadow-lg shadow-brand/25 hover:bg-ink">
-              Start a Project <ArrowUpRight size={18} aria-hidden="true" />
+          {/* Buttons */}
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            <a
+              href="#contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-300 hover:-translate-y-1 hover:bg-ink sm:w-auto sm:px-7 sm:py-4 sm:text-base"
+            >
+              Start a Project
+              <ArrowUpRight size={18} aria-hidden="true" />
             </a>
-            <a href="#services" className="rounded-xl border border-brand/25 bg-white px-6 py-3.5 font-semibold text-brand hover:bg-ice">
+
+            <a
+              href="#services"
+              className="inline-flex w-full items-center justify-center rounded-xl border border-brand/25 bg-white/80 px-6 py-3.5 text-sm font-semibold text-brand transition-all duration-300 hover:-translate-y-1 hover:bg-ice sm:w-auto sm:px-7 sm:py-4 sm:text-base"
+            >
               Explore Our Services
             </a>
           </div>
 
-          <p className="mt-6 text-sm text-muted"><span>✦</span> Crafted with creativity. Built for performance.</p>
+          {/* Bottom Text */}
+          <p className="mt-7 flex items-center gap-2 text-xs text-muted sm:text-sm">
+            <span className="text-brand">✦</span>
+            Crafted with creativity. Built for performance.
+          </p>
         </div>
 
-        <div className="relative mx-auto hidden size-96 lg:block" aria-hidden="true">
+        {/* RIGHT VISUAL */}
+        <div
+          className="relative mx-auto hidden size-80 w-full max-w-md items-center justify-center lg:flex xl:size-[26rem]"
+          aria-hidden="true"
+        >
+          {/* Outer Circle */}
           <div className="absolute inset-4 rounded-full border border-brand/15" />
+
+          {/* Middle Circle */}
           <div className="absolute inset-14 rounded-full border border-brand/25" />
-          <div className="absolute inset-24 flex flex-col items-center justify-center rounded-full bg-brand text-white shadow-2xl shadow-brand/30">
-            <span className="text-6xl font-extrabold">N</span>
-            <small className="mt-1 font-medium">NiTechSolutionz</small>
+
+          {/* Inner Circle */}
+          <div className="absolute inset-24 flex flex-col items-center justify-center rounded-full text-white shadow-2xl shadow-brand/30">
+            <Image src="/NiTech_Logo.png" alt="logo" height={100} width={100}></Image>
+            <small className="mt-1 text-sm font-medium text-brand">
+              NiTechSolutionz
+            </small>
           </div>
+
+          {/* Floating Chips */}
           {chips.map(({ label, Icon, pos }) => (
-            <div key={label} className={`absolute ${pos} flex items-center gap-2 rounded-xl border border-white bg-white/80 px-4 py-3 text-sm font-semibold text-ink shadow-lg backdrop-blur`}>
+            <div
+              key={label}
+              className={`absolute ${pos} flex items-center gap-2 rounded-xl border border-white/80 bg-white/85 px-4 py-3 text-sm font-semibold text-ink shadow-lg backdrop-blur-xl`}
+            >
               <Icon size={16} className="text-brand" />
               {label}
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

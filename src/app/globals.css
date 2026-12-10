@@ -21,7 +21,18 @@
 
 
 html {
-  scroll-padding-top: 100px;
+  scroll-behavior: smooth;
+}
+
+/* Consistent anchor positioning */
+section[id] {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 650px) {
+  html {
+    scroll-padding-top: 74px;
+  }
 }
 
 body {
@@ -36,6 +47,7 @@ body {
 .liquid-background {
   position: absolute;
   inset: 0;
+  height: 125vh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;

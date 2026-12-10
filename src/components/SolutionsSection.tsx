@@ -24,16 +24,16 @@ export default function SolutionsSection() {
   const { Icon, title, tag, text, benefits } = solutions[active];
 
   return (
-    <section id="solutions" className="scroll-mt-24 bg-[#F4F2FF] px-6 py-24">
+    <section id="solutions" className=" bg-[#F4F2FF] px-6 py-24">
       <div className="mx-auto max-w-6xl">
-          <p className="text-sm font-semibold uppercase tracking-widest text-brand mb-5">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand sm:text-xs sm:tracking-[0.22em]">
             <span className="">✧</span> What are we build
           </p>
-        <header className="grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
-          <h2 className="text-4xl font-bold leading-tight text-ink sm:text-5xl">
+        <header className="mt-4 grid items-end gap-6 lg:grid-cols-[1.4fr_1fr]">
+          <h2 className="text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[1.08] tracking-tight sm:leading-[1.08] lg:text-5xl text-ink">
             Digital Solutions Designed <span className="gradient-text">Around Your Business.</span>
           </h2>
-          <p className="text-md text-muted">
+          <p className="text-sm sm:text-base sm:leading-8 lg:text-lg text-muted">
             Every business has different goals. We create tailored website solutions that help you
             present your brand professionally and connect with your audience.
           </p>
@@ -48,8 +48,8 @@ export default function SolutionsSection() {
                   <s.Icon size={22} aria-hidden="true" />
                 </span>
                 <span className="flex-1">
-                  <span className="block font-semibold text-ink">{s.title}</span>
-                  <span className="text-sm text-muted">{s.tag}</span>
+                  <span className="block font-semibold text-ink sm:text-xl lg:text-xl">{s.title}</span>
+                  <span className="sm:text-sm text-xs text-muted">{s.tag}</span>
                 </span>
                 <ChevronRight className={active === i ? "bg-brand text-white rounded-full" : "text-muted"} aria-hidden="true" />
               </button>
@@ -61,8 +61,8 @@ export default function SolutionsSection() {
               className="relative flex flex-col items-start overflow-hidden rounded-[2rem] border border-white bg-white p-8 shadow-2xl shadow-brand/10 sm:p-10">
               <Icon size={220} strokeWidth={0.7} className="absolute -right-10 -top-10 text-brand/10" aria-hidden="true" />
               <span className="rounded-full bg-brand/10 px-4 py-1.5 text-sm font-semibold text-brand">{tag}</span>
-              <h3 className="mt-6 text-3xl font-bold text-ink">{title}</h3>
-              <p className="mt-4 text-sm leading-7 text-muted">{text}</p>
+              <h3 className="mt-6 text-md font-bold leading-snug sm:text-xl lg:text-2xl  text-ink">{title}</h3>
+              <p className="mt-4 text-xs sm:text-sm leading-7 text-muted">{text}</p>
               <ul className="mb-8 mt-6 grid w-full gap-4 rounded-2xl bg-ice p-5 sm:grid-cols-2">
                 {benefits.map((b) => (
                   <li key={b} className="flex gap-2 text-sm text-ink">

@@ -12,17 +12,17 @@ const features = [
 
 export default function WhyNitech() {
   return (
-    <section id="about" className="scroll-mt-24  px-6 py-24">
+    <section id="about" className="  px-6 py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-brand">
             Why choose NiTechSolutionz?
           </p>
-          <h2 className="mt-5 text-4xl font-bold leading-tight text-ink sm:text-5xl">
+          <h2 className="mt-5 text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[1.08] tracking-tight sm:leading-[1.08] lg:text-5xl text-ink">
             Not just websites.
-            <span className="text-brand block w-fit">Digital experiences.</span>
+            <span className="gradient-text block w-fit">Digital experiences.</span>
           </h2>
-          <p className="mt-6 text leading-8 text-muted">
+          <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8 lg:text-lg">
             We combine thoughtful design, modern technology and performance-focused development to
             create websites that make your business look professional.
           </p>

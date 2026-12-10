@@ -1,26 +1,87 @@
+
 "use client";
 
 import { FormEvent, useState } from "react";
-import { Building2, CalendarClock, ListChecks, Mail, MapPin, Phone, Target } from "lucide-react";
 
-// TODO: replace with your real details
+import {
+  Building2,
+  CalendarClock,
+  ListChecks,
+  Mail,
+  MapPin,
+  Phone,
+  Target,
+  ArrowUpRight,
+  MessageCircle,
+} from "lucide-react";
+
+// Replace with your actual business details
 const EMAIL = "you@yourbusiness.com";
 const PHONE = "+91 88897 06313";
-// digits only, with country code, e.g. 919876543210
+
+// WhatsApp number: country code + number, digits only
 const WHATSAPP = "918889706313";
 
 const points = [
-  [Building2, "Your Business", "Tell us about your company, industry, and target audience."],
-  [ListChecks, "Your Requirements", "Explain the type of website and features you need."],
-  [Target, "Your Goals", "Tell us what you want to achieve through your website."],
-  [CalendarClock, "Your Timeline", "Let us know when you want your website to be ready."],
-] as const;
+  {
+    Icon: Building2,
+    title: "Your Business",
+    text: "Tell us about your company, industry, and target audience.",
+  },
+  {
+    Icon: ListChecks,
+    title: "Your Requirements",
+    text: "Explain the type of website and features you need.",
+  },
+  {
+    Icon: Target,
+    title: "Your Goals",
+    text: "Tell us what you want to achieve through your website.",
+  },
+  {
+    Icon: CalendarClock,
+    title: "Your Timeline",
+    text: "Let us know when you want your website to be ready.",
+  },
+];
 
 const selects = [
-  ["website_type", "What type of website do you need?", ["Business Portfolio", "Hospital / Healthcare", "Education", "Real Estate", "Fitness / Gym", "Industrial", "Other"]],
+  [
+    "website_type",
+    "What type of website do you need?",
+    [
+      "Business Portfolio",
+      "Hospital / Healthcare",
+      "Education",
+      "Real Estate",
+      "Fitness / Gym",
+      "Industrial",
+      "Other",
+    ],
+  ],
   ["has_website", "Do you already have a website?", ["Yes", "No"]],
-  ["budget", "What is your estimated budget?", ["Under ₹15,000", "₹15,000–₹30,000", "₹30,000–₹60,000", "Above ₹60,000", "Not sure yet"]],
-  ["timeline", "Expected project timeline", ["As soon as possible", "Within 2 weeks", "Within 1 month", "1–3 months", "Flexible"]],
+  [
+    "budget",
+    "What is your estimated budget?",
+    [
+      "Under ₹15,000",
+      "₹15,000–₹30,000",
+      "₹30,000–₹60,000",
+      "Above ₹60,000",
+      "Not sure yet",
+    ],
+  ],
+  [
+    "timeline",
+    "Expected project timeline",
+    [
+      "As soon as possible",
+      "Within 2 weeks",
+      "Within 1 month",
+      "1–3 months",
+      "Flexible",
+    ],
+  ],
 ] as const;
 
 const inputs = [
@@ -30,89 +91,282 @@ const inputs = [
   ["phone", "Phone / WhatsApp Number", "tel", true, "tel"],
 ] as const;
 
-const field = "mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-ink focus:border-brand focus:outline-2 focus:outline-brand/30";
+const field =
+  "mt-2 block min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-3 text-base font-normal text-ink shadow-sm outline-none transition-all placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/15 sm:px-4";
 
 export default function ContactSection() {
   const [link, setLink] = useState("");
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     const data = new FormData(e.currentTarget);
-    const labels = [...inputs, ...selects, ["requirements", "Project requirements"] as const];
+
+    const labels = [
+      ...inputs,
+      ...selects,
+      ["requirements", "Project requirements"] as const,
+    ];
+
     const lines = labels
-      .map(([name, label]) => [label, String(data.get(name) ?? "").trim()])
+      .map(([name, label]) => [
+        label,
+        String(data.get(name) ?? "").trim(),
+      ])
       .filter(([, value]) => value)
       .map(([label, value]) => `*${label}*: ${value}`);
-    const message = ["Hello NiTechSolutionz, I would like to discuss a project.", "", ...lines].join("\n");
+
+    const message = [
+      "Hello NiTechSolutionz, I would like to discuss a project.",
+      "",
+      ...lines,
+    ].join("\n");
+
     const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
+
     setLink(url);
+
     window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (
-    <section id="contact" className="scroll-mt-24 bg-white px-6 py-24">
-      <div className="mx-auto max-w-6xl">
-        <p className="text-sm font-semibold uppercase tracking-widest text-brand">Let’s Discuss Your Project</p>
-        <h2 className="mt-4 text-4xl font-bold text-ink sm:text-5xl">Tell Us What You Want to Build.</h2>
-        <p className="mt-5 max-w-2xl text-lg text-muted">
-          Have an idea for your business website? Share your requirements with us. We’ll review your
-          project and get back to you to discuss the next steps.
-        </p>
+    <section
+      id="contact"
+      className=" relative overflow-hidden bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
+    >
+      <div className="mx-auto w-full max-w-6xl">
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[2fr_3fr]">
-          <div>
-            <h3 className="text-xl font-semibold text-ink">Before submitting your proposal</h3>
-            <ul className="mt-6 space-y-5">
-              {points.map(([Icon, title, text]) => (
-                <li key={title} className="flex gap-4">
-                  <Icon className="shrink-0 text-brand" aria-hidden="true" />
-                  <p className="text-muted"><strong className="block text-ink">{title}</strong>{text}</p>
+        {/* SECTION HEADER */}
+        <div className="max-w-3xl">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-brand sm:text-xs sm:tracking-[0.22em]">
+            Let's Discuss Your Project
+          </p>
+
+          <h2 className="mt-4  text-[clamp(2.5rem,8vw,5rem)] font-extrabold leading-[1.08] tracking-tight sm:leading-[1.08] lg:text-5xl text-ink">
+            Tell Us What You <span className="gradient-text">Want to Build.</span>
+          </h2>
+
+          <p className="mt-4 max-w-2xl text-sm leading-7 text-muted sm:mt-5 sm:text-base sm:leading-8">
+            Have an idea for your business website? Share your
+            requirements with us. We'll review your project and
+            get back to you to discuss the next steps.
+          </p>
+        </div>
+
+        {/* MAIN CONTENT */}
+        <div className="mt-10 grid min-w-0 grid-cols-1 items-start gap-8 sm:mt-12 lg:grid-cols-[0.85fr_1.4fr] lg:gap-12 xl:gap-16">
+
+          {/* LEFT INFORMATION PANEL */}
+          <div className="min-w-0">
+
+            <h3 className="text-lg font-bold text-ink sm:text-xl">
+              Before submitting your proposal
+            </h3>
+
+            <p className="mt-2 text-xs leading-6 text-muted sm:text-sm">
+              A few details will help us understand your project
+              and prepare the right solution.
+            </p>
+
+            {/* INFORMATION POINTS */}
+            <ul className="mt-6 space-y-5 sm:mt-8 sm:space-y-7">
+              {points.map(({ Icon, title, text }) => (
+                <li
+                  key={title}
+                  className="flex min-w-0 items-start gap-3 sm:gap-4"
+                >
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/10 text-brand sm:size-12 sm:rounded-2xl">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+
+                  <div className="min-w-0 pt-0.5">
+                    <h4 className="text-sm font-semibold text-ink sm:text-base">
+                      {title}
+                    </h4>
+
+                    <p className="mt-1 text-xs leading-6 text-muted sm:text-sm">
+                      {text}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ul>
-            <address className="mt-8 space-y-3 rounded-2xl bg-ice p-6 not-italic text-ink">
-              <p className="flex gap-3"><Mail className="shrink-0 text-brand" aria-hidden="true" />Email: {EMAIL}</p>
-              <p className="flex gap-3"><Phone className="shrink-0 text-brand" aria-hidden="true" />Phone/WhatsApp: {PHONE}</p>
-              <p className="flex gap-3"><MapPin className="shrink-0 text-brand" aria-hidden="true" />Location: India</p>
+
+            {/* CONTACT DETAILS */}
+            <address className="mt-8 space-y-4 rounded-2xl border border-brand/10 bg-ice p-4 not-italic sm:mt-10 sm:rounded-3xl sm:p-6">
+
+              <h4 className="text-sm font-bold text-ink sm:text-base">
+                Get in touch
+              </h4>
+
+              <a
+                href={`mailto:${EMAIL}`}
+                className="flex min-w-0 items-center gap-3 text-xs text-ink transition-colors hover:text-brand sm:text-sm"
+              >
+                <Mail size={18} className="shrink-0 text-brand" />
+                <span className="min-w-0 break-all">{EMAIL}</span>
+              </a>
+
+              <a
+                href={`tel:${PHONE.replace(/[^\d+]/g, "")}`}
+                className="flex min-w-0 items-center gap-3 text-xs text-ink transition-colors hover:text-brand sm:text-sm"
+              >
+                <Phone size={18} className="shrink-0 text-brand" />
+                <span>{PHONE}</span>
+              </a>
+
+              <p className="flex items-center gap-3 text-xs text-ink sm:text-sm">
+                <MapPin size={18} className="shrink-0 text-brand" />
+                Location: India
+              </p>
+
+              <a
+                href={`https://wa.me/${WHATSAPP}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-brand shadow-sm transition-all hover:bg-brand hover:text-white"
+              >
+                <MessageCircle size={17} />
+                Chat on WhatsApp
+                <ArrowUpRight size={16} />
+              </a>
             </address>
           </div>
 
-            <form onSubmit={submit}
-              className="grid gap-5 rounded-3xl border border-brand/10 bg-ice p-6 sm:grid-cols-2 sm:p-8">
-              <h3 className="font-semibold text-ink sm:col-span-2">Personal Information</h3>
+          {/* RIGHT: CONTACT FORM */}
+             <form
+            onSubmit={submit}
+            className="min-w-0 rounded-2xl border border-slate-200/80 bg-[#F7F9FF] p-4 shadow-sm sm:p-6 lg:p-6 xl:p-7"
+          >
+
+            {/* PERSONAL INFORMATION */}
+            <div className="mb-5 border-b border-slate-200 pb-3">
+              <h3 className="text-sm font-semibold text-ink sm:text-base">
+                Personal Information
+              </h3>
+
+              <p className="mt-1 text-xs text-muted">
+                Tell us how we can contact you.
+              </p>
+            </div>
+
+            <div className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+
               {inputs.map(([name, label, type, required, auto]) => (
-                <label key={name} className="text-sm font-medium text-ink">
-                  {label}{required && " *"}
-                  <input name={name} type={type} required={required} autoComplete={auto} maxLength={120}
-                    pattern={type === "tel" ? "[0-9+ ()\\-]{7,20}" : undefined} className={field} />
+                <label
+                  key={name}
+                  className="block min-w-0 text-xs font-medium text-ink"
+                >
+                  {label}
+                  {required && (
+                    <span className="ml-1 text-red-500">*</span>
+                  )}
+
+                  <input
+                    name={name}
+                    type={type}
+                    required={required}
+                    autoComplete={auto}
+                    maxLength={120}
+                    placeholder={`Enter ${label.toLowerCase()}`}
+                    pattern={
+                      type === "tel"
+                        ? "[0-9+ ()\\-]{7,20}"
+                        : undefined
+                    }
+                    className={field}
+                  />
                 </label>
               ))}
-              <h3 className="font-semibold text-ink sm:col-span-2">Project Information</h3>
+
+            </div>
+
+            {/* PROJECT INFORMATION */}
+            <div className="mb-5 mt-7 border-b border-slate-200 pb-3">
+              <h3 className="text-sm font-semibold text-ink sm:text-base">
+                Project Information
+              </h3>
+
+              <p className="mt-1 text-xs text-muted">
+                Help us understand what you want to build.
+              </p>
+            </div>
+
+            <div className="grid min-w-0 grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
+
               {selects.map(([name, label, options]) => (
-                <label key={name} className="text-sm font-medium text-ink">
+                <label
+                  key={name}
+                  className="block min-w-0 text-xs font-medium text-ink"
+                >
                   {label}
-                  <select name={name} defaultValue="" className={field}>
-                    <option value="">Select an option</option>
-                    {options.map((o) => <option key={o}>{o}</option>)}
+
+                  <select
+                    name={name}
+                    defaultValue=""
+                    className={`${field} cursor-pointer`}
+                  >
+                    <option value="" disabled>
+                      Select an option
+                    </option>
+
+                    {options.map((option) => (
+                      <option key={option} value={option}>
+                        {option}
+                      </option>
+                    ))}
                   </select>
                 </label>
               ))}
-              <label className="text-sm font-medium text-ink sm:col-span-2">
-                Project requirements
-                <textarea name="requirements" rows={5} maxLength={3000} className={field} />
-              </label>
-              <button className="rounded-xl bg-[#0F7A43] px-6 py-4 font-semibold text-white hover:bg-ink sm:col-span-2">
-                Send on WhatsApp
-              </button>
-              {link && (
-                <p role="status" className="text-sm text-ink sm:col-span-2">
-                  Press Send in WhatsApp to share your project with us. Didn’t open?{" "}
-                  <a href={link} target="_blank" rel="noopener noreferrer" className="font-semibold text-brand underline">
-                    Open WhatsApp
-                  </a>
-                </p>
-              )}
-            </form>
+
+            </div>
+
+            {/* REQUIREMENTS */}
+            <label className="mt-5 block text-xs font-medium text-ink">
+              Project Requirements
+
+              <textarea
+                name="requirements"
+                rows={4}
+                maxLength={3000}
+                placeholder="Describe your project and required features..."
+                className={`${field} min-h-28 resize-y leading-6`}
+              />
+            </label>
+
+            {/* SUBMIT */}
+            <button
+              type="submit"
+              className="mt-6 flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0F7A43] px-5 py-3 text-sm font-medium text-white transition duration-300 hover:bg-ink active:scale-[0.99]"
+            >
+              <MessageCircle size={17} />
+              Send on WhatsApp
+              <ArrowUpRight size={16} />
+            </button>
+
+            <p className="mt-3 text-center text-[10px] leading-5 text-muted">
+              Your details will be prepared in WhatsApp for review.
+            </p>
+
+            {/* FALLBACK LINK */}
+            {link && (
+              <p
+                role="status"
+                className="mt-3 break-words text-center text-xs text-ink"
+              >
+                Didn't open WhatsApp?{" "}
+                <a
+                  href={link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-brand underline underline-offset-4"
+                >
+                  Open WhatsApp manually
+                </a>
+              </p>
+            )}
+
+          </form>
         </div>
       </div>
     </section>

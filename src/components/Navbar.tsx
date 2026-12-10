@@ -6,7 +6,7 @@ import Image from "next/image";
 
 const links = [
   { id: "home", label: "Home" },
-  { id: "services", label: "Services" },
+  { id: "expertise", label: "Expertise" },
   { id: "solutions", label: "Solutions" },
   { id: "about", label: "Why Us" },
   { id: "process", label: "Process" },
@@ -59,7 +59,7 @@ export default function Navbar() {
       >
         <nav className={`lg-nav flex items-center justify-between h-16 px-4 ${dark ? "is-dark" : ""}`}>
           <a href="#home" className="brand flex items-center justify-center">
-            <Image src='/logo.png' height={50} width={140} alt="logo"/>
+            <Image src='/NiTechSolutionz.png' height={50} width={140} alt="logo"/>
           </a>
 
           <div className="nav-links">
@@ -80,12 +80,12 @@ export default function Navbar() {
         .lg-nav { --ink: #0f1f3d; color: var(--ink); }
         .lg-nav.is-dark { --ink: #fff; }
         .lg-nav .brand, .lg-nav .brand-light,
-        .lg-nav .nav-links a, .lg-nav .nav-cta { color: var(--ink); opacity: 1; }
+        .lg-nav .nav-links a, .lg-nav .nav-cta { color: var(--ink); opacity: 100; }
         .lg-nav .brand-icon { color: #fff; }
         .lg-nav .nav-links a { padding: 8px 14px; border-radius: 999px; font-weight: 500; }
         .lg-nav .nav-links a[aria-current] {
-          background: rgba(255,255,255,.35);
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+          background: rgba(0, 140, 186, 0.5));
+          box-shadow: inset 1px 1px 1px 2px rgba(155,155,155,.6);
         }
       `}</style>
     </header>

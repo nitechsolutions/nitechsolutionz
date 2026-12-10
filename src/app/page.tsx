@@ -1,5 +1,6 @@
-import BuildSection from "@/components/BuildSection";
+import BottomNavbar from "@/components/BottomNavbar";
 import ContactSection from "@/components/Contact";
+import Expertise from "@/components/Expertise";
 // import CtaSection from "@/components/CtaSection";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
@@ -11,15 +12,17 @@ import WhyNitech from "@/components/WhyNitech";
 export default function Home() {
   return (
     <main>
+
       <Navbar />
       <HeroSection />
-      <BuildSection />
+      <Expertise />
       <SolutionsSection />
       <WhyNitech />
       <HowWeWork />
       {/* <CtaSection /> */}
       <ContactSection />
       <Footer />
+      <BottomNavbar />
     </main>
   );
 }

@@ -17,15 +17,18 @@ const WHATSAPP = "918889706313";
 const socials = [
   {
     name: "Instagram",
+    image: "/instagram.png",
     href: "https://instagram.com/",
   },
   {
     name: "LinkedIn",
+    image: "/linkedin.png",
     href: "https://linkedin.com/",
   },
   {
     name: "GitHub",
-    href: "https://github.com/",
+    image: "/github.png",
+    href: "https://github.com/nitechsolutions",
   },
 ];
 
@@ -65,7 +68,7 @@ export default function Footer() {
         />
 
         {/* Gradient blending */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F4FB] via-[#F6F4FB]/8 to-[#F6F4FB]/10
+        <div className="absolute inset-0 bg-gradient-to-r from-[#F6F4FB] via-[#F6F4FB]/80 to-[#F6F4FB]/10
         " />
 
         {/* Bottom soft fade */}
@@ -94,15 +97,13 @@ export default function Footer() {
 
             <a
               href="#home"
-              className="inline-flex items-center gap-2"
+              className="inline-flex items-center w-full "
               aria-label="NiTechSolutionz Home"
             >
-              <span className="text-2xl font-bold tracking-tight text-[#102044]">
-                NiTech<span className="text-[#7046E8]">Solutionz</span>
-              </span>
+              <Image src='/NiTechSolutionz.png' height={100} width={200} alt="nitech solutionz" className=" object-cover "/>
             </a>
 
-            <p className="mt-3 text-sm leading-6 text-[#64748B]">
+            <p className="mt-2 text-sm leading-6 text-[#64748B]">
               Building modern digital experiences for growing
               businesses. We turn your ideas into professional
               online experiences.
@@ -111,16 +112,16 @@ export default function Footer() {
             {/* Social Links */}
             <div className="mt-5 flex items-center gap-2">
 
-              {socials.map(({ name, href }) => (
+              {socials.map(({ name, href, image }) => (
                 <a
                   key={name}
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={name}
-                  className="grid size-9 place-items-center rounded-xl border border-[#E2DDF5] bg-white/70 text-[#64748B] transition-all duration-300 hover:-translate-y-1 hover:border-[#7046E8] hover:bg-[#7046E8] hover:text-white "
+                  className="grid size-9 place-items-center rounded-xl border border-[#E2DDF5] bg-white/70 text-[#64748B] transition-all duration-300 hover:-translate-y-1  hover:text-white "
                 >
-                 {name}
+                 <Image src={image} height={25} width={25} alt="nitech solutionz" className=" object-cover "/>
                 </a>
               ))}
 

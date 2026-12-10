@@ -13,14 +13,14 @@ const steps = [
 
 export default function ProcessSection() {
   return (
-    <section id="process" className="scroll-mt-24 bg-[#b7d9ff]/20 px-6 py-24">
+    <section id="process" className=" bg-[#b7d9ff]/20 px-6 py-24">
       <div className="mx-auto max-w-6xl">
         <header className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-widest text-brand">How we work</p>
-          <h2 className="mt-5 text-4xl font-bold leading-tight text-ink sm:text-5xl">
+          <h2 className="mt-4 max-w-2xl text-[clamp(2.0rem,6vw,3rem)] font-extrabold leading-[1.08] tracking-tight sm:leading-[1.08] lg:text-5xl text-ink">
             From Your Idea to a <span className="gradient-text">Live Website.</span>
           </h2>
-          <p className="mt-5 text-lg text-muted">
+          <p className="mt-5 max-w-xl text-sm leading-7 text-muted sm:mt-6 sm:text-base sm:leading-8 lg:text-lg">
             Our process is simple, transparent, and focused on delivering the right solution for
             your business.
           </p>
