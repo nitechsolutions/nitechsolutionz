@@ -13,7 +13,7 @@ const features = [
 export default function WhyNitech() {
   return (
     <section id="about" className="  px-6 py-24">
-      <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
+      <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-brand">
             Why choose NiTechSolutionz?

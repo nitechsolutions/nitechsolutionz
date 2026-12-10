@@ -50,7 +50,7 @@ export default function Expertise() {
       id="expertise"
       className="relative overflow-hidden bg-[#FAF8F7] bg-[radial-gradient(circle_at_10%_10%,#EDE7FF,transparent_45%),radial-gradient(circle_at_90%_90%,#FFEDE5,transparent_45%)] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-20"
     >
-      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1  gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
 
         {/* LEFT CONTENT */}
         <div className="w-full min-w-0">
