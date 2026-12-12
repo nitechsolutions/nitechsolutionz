@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import LiquidGlass from "./LiquidGlass";
 import Image from "next/image";
+import GlassButton from "./GlassButton";
 
 const links = [
   { id: "home", label: "Home" },
@@ -28,10 +29,12 @@ export default function Navbar() {
 
       // switch to light text over sections marked data-nav="dark"
       setDark(
-        Array.from(document.querySelectorAll('[data-nav="dark"]')).some((el) => {
-          const r = el.getBoundingClientRect();
-          return r.top <= 48 && r.bottom >= 48;
-        })
+        Array.from(document.querySelectorAll('[data-nav="dark"]')).some(
+          (el) => {
+            const r = el.getBoundingClientRect();
+            return r.top <= 48 && r.bottom >= 48;
+          },
+        ),
       );
     };
     update();
@@ -46,8 +49,11 @@ export default function Navbar() {
   return (
     <header
       style={{
-        position: "fixed", top: 16, zIndex: 50,
-        left: "50%", transform: "translateX(-50%)",
+        position: "fixed",
+        top: 16,
+        zIndex: 50,
+        left: "50%",
+        transform: "translateX(-50%)",
         width: "min(72rem, calc(100% - 24px))",
       }}
     >
@@ -55,24 +61,40 @@ export default function Navbar() {
         radius={28}
         bezel={24}
         strength={55}
-        style={{ background: dark ? "rgba(10,20,45,.35)" : "rgba(255,255,255,.22)" }}
+        style={{
+          background: dark ? "rgba(10,20,45,.35)" : "rgba(255,255,255,.22)",
+        }}
       >
-        <nav className={`lg-nav flex items-center justify-between h-16 px-4 ${dark ? "is-dark" : ""}`}>
-          <a href="#home" className="brand flex items-center justify-center">
-            <Image src='/NiTechSolutionz.png' height={50} width={140} alt="logo"/>
+        <nav
+          className={`lg-nav flex items-center justify-between h-16 px-4 ${dark ? "is-dark" : ""}`}
+        >
+          <a href="#home" className="brand  flex items-center justify-center">
+            <Image
+              src="/Nitech_arcc.png"
+              height={50}
+              width={140}
+              alt="logo"
+              className="h-7 w-full"
+            />
           </a>
 
           <div className="nav-links">
             {links.map(({ id, label }) => (
-              <a key={id} href={`#${id}`} className="" aria-current={active === id ? "true" : undefined}>
+              <a
+                key={id}
+                href={`#${id}`}
+                className=""
+                aria-current={active === id ? "true" : undefined}
+              >
                 {label}
               </a>
             ))}
           </div>
-
-          <a href="#contact" className="nav-cta">
-            Let’s Talk <span aria-hidden="true">↗</span>
-          </a>
+          <GlassButton>
+            <a href="#contact" className="nav-cta">
+              Let’s Talk <span aria-hidden="true">↗</span>
+            </a>
+          </GlassButton>
         </nav>
       </LiquidGlass>
 

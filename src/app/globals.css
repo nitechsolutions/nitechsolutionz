@@ -175,9 +175,6 @@ body {
   color: transparent;
 }
 
-
-
-
 @media (max-width: 650px) {
   .navbar {
     height: 62px;

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono, Plus_Jakarta_Sans, Offside } from "next/font/google";
 import "./globals.css";
 import LiquidBackground from "@/components/LiquidBackground";
+import Loading from "./loading";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -113,6 +114,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={` ${jakarta.variable} ${offside.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Loading />
         <LiquidBackground />
         {children}
       </body>

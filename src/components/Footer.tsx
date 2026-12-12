@@ -100,10 +100,10 @@ export default function Footer() {
               className="inline-flex items-center w-full "
               aria-label="NiTechSolutionz Home"
             >
-              <Image src='/NiTechSolutionz.png' height={100} width={200} alt="nitech solutionz" className=" object-cover "/>
+              <Image src='/Nitech_arcc.png' height={100} width={100} alt="nitech solutionz" className=" object-cover "/>
             </a>
 
-            <p className="mt-2 text-sm leading-6 text-[#64748B]">
+            <p className="mt-1 text-sm leading-6 text-[#64748B]">
               Building modern digital experiences for growing
               businesses. We turn your ideas into professional
               online experiences.

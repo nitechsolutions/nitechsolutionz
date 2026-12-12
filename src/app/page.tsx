@@ -5,6 +5,7 @@ import Expertise from "@/components/Expertise";
 import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import HowWeWork from "@/components/HowWeWork";
+import InfiniteMarquee from "@/components/InfiniteMarquee";
 import Navbar from "@/components/Navbar";
 import SolutionsSection from "@/components/SolutionsSection";
 import WhyNitech from "@/components/WhyNitech";
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <Expertise />
+      <InfiniteMarquee />
       <SolutionsSection />
       <WhyNitech />
       <HowWeWork />

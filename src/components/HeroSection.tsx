@@ -48,9 +48,10 @@ export default function HeroSection() {
 
           {/* Buttons */}
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+            
             <a
               href="#contact"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-300 hover:-translate-y-1 hover:bg-ink sm:w-auto sm:px-7 sm:py-4 sm:text-base"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand/90 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/25 transition-all duration-300 hover:bg-brand hover:-translate-y-1 hover:shadow-xl sm:w-auto sm:px-7 sm:py-4 sm:text-base"
             >
               Start a Project
               <ArrowUpRight size={18} aria-hidden="true" />
@@ -77,24 +78,26 @@ export default function HeroSection() {
           aria-hidden="true"
         >
           {/* Outer Circle */}
-          <div className="absolute inset-4 rounded-full border border-brand/15" />
+          <div className="absolute inset-4 animate-[spin_2s_linear_infinite_reverse] rounded-full border border-cyan-300/60 border-b-blue-500"/>
 
           {/* Middle Circle */}
-          <div className="absolute inset-14 rounded-full border border-brand/25" />
+          <div className="absolute inset-14 animate-[spin_2s_linear_infinite] rounded-full border border-blue-300/50 border-t-blue-600"/>
+
 
           {/* Inner Circle */}
           <div className="absolute inset-24 flex flex-col items-center justify-center rounded-full text-white shadow-2xl shadow-brand/30">
-            <Image src="/NiTech_Logo.png" alt="logo" height={100} width={100}></Image>
-            <small className="mt-1 text-sm font-medium text-brand">
+            <Image src="/logo_niTech.png" alt="logo" height={100} width={100}></Image>
+            <small className="mt-1 text-sm gradient-text font-bold text-brand">
               NiTechSolutionz
             </small>
           </div>
+
 
           {/* Floating Chips */}
           {chips.map(({ label, Icon, pos }) => (
             <div
               key={label}
-              className={`absolute ${pos} flex items-center gap-2 rounded-xl border border-white/80 bg-white/85 px-4 py-3 text-sm font-semibold text-ink shadow-lg backdrop-blur-xl`}
+              className={`absolute ${pos} flex items-center gap-2  rounded-xl border border-white/80 bg-white/85 px-4 py-3 text-sm font-semibold text-ink shadow-lg backdrop-blur-xl`}
             >
               <Icon size={16} className="text-brand" />
               {label}

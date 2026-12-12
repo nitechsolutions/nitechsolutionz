@@ -7,7 +7,11 @@ const features = [
   { Icon: PenTool, title: "Modern Design", text: "Clean layouts shaped around your brand and your audience." },
   { Icon: MonitorSmartphone, title: "Fully Responsive", text: "A smooth experience on mobile, tablet, and desktop." },
   { Icon: Gauge, title: "Fast Performance", text: "Efficient development and optimized assets for fast loading." },
-  { Icon: MessagesSquare, title: "SEO Friendly", text: "Built with search visibility and technical SEO in mind." },
+  {
+    Icon: PenTool,
+    title: "Built Around Your Business",
+    text: "Every website is designed around your business goals.",
+  },
 ];
 
 export default function WhyNitech() {
