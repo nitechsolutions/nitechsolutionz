@@ -71,7 +71,7 @@ export const metadata: Metadata = {
       "We build modern, responsive, and high-performance websites that help businesses establish their digital presence and grow online.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og_image.png",
         width: 1200,
         height: 630,
         alt: "NiTechSolutionz - Modern Website Development Agency",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
     title: "NiTechSolutionz | Modern Website Development",
     description:
       "Professional, responsive, and modern websites for growing businesses.",
-    images: ["/og-image.png"],
+    images: ["/og_image.png"],
   },
 
   robots: {
