@@ -72,8 +72,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/og_image.png",
-        width: 1200,
-        height: 630,
+        width: 1897,
+        height: 867,
         alt: "NiTechSolutionz - Modern Website Development Agency",
       },
     ],
