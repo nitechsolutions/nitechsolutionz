@@ -26,7 +26,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://your-domain.com"),
+  metadataBase: new URL("https://nitechsolutionz.vercel.app/"),
 
   title: {
     default: "NiTechSolutionz | Modern Website Development Agency",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
+    url: "https://nitechsolutionz.vercel.app/",
     siteName: "NiTechSolutionz",
     title: "NiTechSolutionz | Build Your Digital Presence",
     description:
